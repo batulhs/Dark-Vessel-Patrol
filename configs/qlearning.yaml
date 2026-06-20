@@ -1,0 +1,21 @@
+# Single-agent interdiction patrol (Q-learning) configuration.
+env:
+  grid_size: 8
+  max_steps: 22
+  start: [0, 0]
+  mode: decoy       # "decoy" = bimodal map where myopic greedy fails; "hotspots" = random clusters
+  seed: 42
+
+agent:
+  alpha: 0.1        # learning rate
+  gamma: 0.97       # discount factor
+  epsilon: 1.0      # initial exploration
+  epsilon_min: 0.05
+  epsilon_decay: 0.9996
+  seed: 0
+
+train:
+  episodes: 8000
+  log_every: 200
+  eval_every: 1000
+  checkpoint_episode: 4000   # saves policy_v1 mid-training

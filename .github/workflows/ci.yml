@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test-and-smoke-train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run test suite
+        run: python -m pytest tests/ -v
+
+      - name: Smoke-train single-agent (fast)
+        run: python train.py --episodes 200
+
+      - name: Smoke-train self-play (fast)
+        run: python train_selfplay.py --episodes 100
+
+      - name: Upload trained policies
+        uses: actions/upload-artifact@v4
+        with:
+          name: policies
+          path: experiments/policies/*.pkl
+          if-no-files-found: ignore

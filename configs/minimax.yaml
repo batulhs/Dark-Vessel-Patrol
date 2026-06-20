@@ -1,0 +1,33 @@
+# Two-agent zero-sum pursuit (minimax-Q self-play) configuration.
+#
+# A 5x5 arena keeps the joint state space (5^4 = 625 states) small enough that
+# tabular minimax-Q converges in a couple of minutes while still producing a
+# non-trivial pursuit-evasion game.
+env:
+  grid_size: 5
+  max_steps: 18
+  patrol_start: [0, 0]
+  evader_start: [4, 4]
+  capture_radius: 1   # intercept on adjacency (Manhattan distance <= 1)
+  seed: 7             # fishing-value map seed
+
+agent:
+  alpha: 0.2
+  alpha_min: 0.01
+  alpha_decay: 0.9999
+  gamma: 0.9
+  epsilon: 0.2
+  epsilon_min: 0.02
+  epsilon_decay: 0.9994
+  seed: 0
+
+train:
+  episodes: 4000
+  log_every: 100
+  eval_every: 500
+  eval_episodes: 200   # greedy games used to estimate capture rate
+
+# Used by evaluate_exploitability.py: episodes to train each best-response evader.
+exploit:
+  episodes: 4000
+  eval_games: 300
